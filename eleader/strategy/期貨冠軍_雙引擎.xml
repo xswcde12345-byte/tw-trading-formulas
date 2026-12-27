@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SYSTEM>
+	<ARG>
+		<NODE TEXT='Arg1' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg2' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg3' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg4' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg5' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+	</ARG>
+	<PYTHONBUY>
+<![CDATA[ll5 = llv(l, 5)
+hh5 = hhv(h, 5)
+hh25 = hhv(h, 25)
+ll25 = llv(l, 25)
+b236 = ll5 + (hh25 - ll5) * 0.236
+s236 = hh5 - (hh5 - ll25) * 0.236
+e20 = ema(c, 20)
+e60 = ema(c, 60)
+e100 = ema(c, 100)
+tr1 = max3(h - l, abs(h - ref(c, 1)), abs(l - ref(c, 1)))
+atr14 = ema(tr1, 14)
+mid = (h + l) / 2
+up_atr = llv(mid + 4.5 * atr14, 14)
+is_trend = abs(e20 - e60) > 0.5 * atr14
+is_range = abs(e20 - e60) <= 0.5 * atr14
+tb_raw = (is_trend) & (c > ref(up_atr, 1)) & (c > e100)
+tb_prev = (abs(ref(e20, 1) - ref(e60, 1)) > 0.5 * ref(atr14, 1)) & (ref(c, 1) > ref(up_atr, 2)) & (ref(c, 1) > ref(e100, 1))
+t_buy = (tb_raw) & (~(tb_prev))
+rb0 = (is_range) & (ll5 < ref(llv(l, 20), 5)) & (c > b236) & (ref(c, 1) <= ref(b236, 1))
+rs0 = (is_range) & (hh5 > ref(hhv(h, 20), 5)) & (c < s236) & (ref(c, 1) >= ref(s236, 1))
+r_buy = (rb0) & (~(rs0))
+(t_buy) | (r_buy)]]>
+	</PYTHONBUY>
+	<PYTHONBUYSETT>
+<![CDATA[ll5 = llv(l, 5)
+hh5 = hhv(h, 5)
+hh25 = hhv(h, 25)
+ll25 = llv(l, 25)
+b236 = ll5 + (hh25 - ll5) * 0.236
+b382 = ll5 + (hh25 - ll5) * 0.382
+s236 = hh5 - (hh5 - ll25) * 0.236
+e20 = ema(c, 20)
+e60 = ema(c, 60)
+e100 = ema(c, 100)
+tr1 = max3(h - l, abs(h - ref(c, 1)), abs(l - ref(c, 1)))
+atr14 = ema(tr1, 14)
+mid = (h + l) / 2
+up_atr = llv(mid + 4.5 * atr14, 14)
+dn_atr = hhv(mid - 4.5 * atr14, 14)
+is_trend = abs(e20 - e60) > 0.5 * atr14
+is_range = abs(e20 - e60) <= 0.5 * atr14
+tb_raw = (is_trend) & (c > ref(up_atr, 1)) & (c > e100)
+tb_prev = (abs(ref(e20, 1) - ref(e60, 1)) > 0.5 * ref(atr14, 1)) & (ref(c, 1) > ref(up_atr, 2)) & (ref(c, 1) > ref(e100, 1))
+t_buy = (tb_raw) & (~(tb_prev))
+rb0 = (is_range) & (ll5 < ref(llv(l, 20), 5)) & (c > b236) & (ref(c, 1) <= ref(b236, 1))
+rs0 = (is_range) & (hh5 > ref(hhv(h, 20), 5)) & (c < s236) & (ref(c, 1) >= ref(s236, 1))
+r_buy = (rb0) & (~(rs0))
+bt0 = barsince(t_buy)
+br0 = barsince(r_buy)
+tbd = iff(t_buy, 0, iff(bt0 > 0, bt0, 99999))
+rbd = iff(r_buy, 0, iff(br0 > 0, br0, 99999))
+from_t = (tbd <= rbd) & (tbd < 99999)
+((from_t) & (c < ref(dn_atr, 1))) | ((~(from_t)) & ((c < ref(ll5, 1)) | (c > b382)))]]>
+	</PYTHONBUYSETT>
+	<PYTHONSELL>
+<![CDATA[ll5 = llv(l, 5)
+hh5 = hhv(h, 5)
+hh25 = hhv(h, 25)
+ll25 = llv(l, 25)
+b236 = ll5 + (hh25 - ll5) * 0.236
+s236 = hh5 - (hh5 - ll25) * 0.236
+e20 = ema(c, 20)
+e60 = ema(c, 60)
+e100 = ema(c, 100)
+tr1 = max3(h - l, abs(h - ref(c, 1)), abs(l - ref(c, 1)))
+atr14 = ema(tr1, 14)
+mid = (h + l) / 2
+dn_atr = hhv(mid - 4.5 * atr14, 14)
+is_trend = abs(e20 - e60) > 0.5 * atr14
+is_range = abs(e20 - e60) <= 0.5 * atr14
+ts_raw = (is_trend) & (c < ref(dn_atr, 1)) & (c < e100)
+ts_prev = (abs(ref(e20, 1) - ref(e60, 1)) > 0.5 * ref(atr14, 1)) & (ref(c, 1) < ref(dn_atr, 2)) & (ref(c, 1) < ref(e100, 1))
+t_sell = (ts_raw) & (~(ts_prev))
+rb0 = (is_range) & (ll5 < ref(llv(l, 20), 5)) & (c > b236) & (ref(c, 1) <= ref(b236, 1))
+rs0 = (is_range) & (hh5 > ref(hhv(h, 20), 5)) & (c < s236) & (ref(c, 1) >= ref(s236, 1))
+r_sell = (rs0) & (~(rb0))
+(t_sell) | (r_sell)]]>
+	</PYTHONSELL>
+	<PYTHONSELLSETT>
+<![CDATA[ll5 = llv(l, 5)
+hh5 = hhv(h, 5)
+hh25 = hhv(h, 25)
+ll25 = llv(l, 25)
+b236 = ll5 + (hh25 - ll5) * 0.236
+s236 = hh5 - (hh5 - ll25) * 0.236
+s382 = hh5 - (hh5 - ll25) * 0.382
+e20 = ema(c, 20)
+e60 = ema(c, 60)
+e100 = ema(c, 100)
+tr1 = max3(h - l, abs(h - ref(c, 1)), abs(l - ref(c, 1)))
+atr14 = ema(tr1, 14)
+mid = (h + l) / 2
+up_atr = llv(mid + 4.5 * atr14, 14)
+dn_atr = hhv(mid - 4.5 * atr14, 14)
+is_trend = abs(e20 - e60) > 0.5 * atr14
+is_range = abs(e20 - e60) <= 0.5 * atr14
+ts_raw = (is_trend) & (c < ref(dn_atr, 1)) & (c < e100)
+ts_prev = (abs(ref(e20, 1) - ref(e60, 1)) > 0.5 * ref(atr14, 1)) & (ref(c, 1) < ref(dn_atr, 2)) & (ref(c, 1) < ref(e100, 1))
+t_sell = (ts_raw) & (~(ts_prev))
+rb0 = (is_range) & (ll5 < ref(llv(l, 20), 5)) & (c > b236) & (ref(c, 1) <= ref(b236, 1))
+rs0 = (is_range) & (hh5 > ref(hhv(h, 20), 5)) & (c < s236) & (ref(c, 1) >= ref(s236, 1))
+r_sell = (rs0) & (~(rb0))
+bt0 = barsince(t_sell)
+br0 = barsince(r_sell)
+tsd = iff(t_sell, 0, iff(bt0 > 0, bt0, 99999))
+rsd = iff(r_sell, 0, iff(br0 > 0, br0, 99999))
+from_t = (tsd <= rsd) & (tsd < 99999)
+((from_t) & (c > ref(up_atr, 1))) | ((~(from_t)) & ((c > ref(hh5, 1)) | (c < s382)))]]>
+	</PYTHONSELLSETT>
+	<NOTE>
+<![CDATA[期貨冠軍【雙引擎版：順勢突破 + 盤整0.382】（5分K全盤/日盤，完全使用 & / | / ~ 合規語法）。
+引擎一（順勢盤：|EMA20-EMA60| > 0.5*EMA_ATR14）：突破 4.5*ATR14 通道且順 EMA100 進場，跌破/突破反向 ATR 通道出場。
+引擎二（盤整盤）：創25根極值後突破 0.236 進場，破前5根極值或達 0.382 出場。
+出場透過 barsince 自動辨識進場來源，避免順勢單被盤整 0.382 提早洗出；如需固定停損點數可在停損視窗勾選最大損失。]]>
+	</NOTE>
+	<STOPLOSS>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+	</STOPLOSS>
+	<USEFLAG>
+	</USEFLAG>
+	<USEID>
+	</USEID>
+	<USEDATE>
+	</USEDATE>
+	<ALERTDATE>
+	</ALERTDATE>
+	<OFFERUSER>
+	</OFFERUSER>
+</SYSTEM>

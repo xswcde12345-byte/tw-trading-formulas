@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SYSTEM>
+	<PYTHON>
+<![CDATA[_ret_val_ = ref(hhv(h,30),1) <= ref(llv(l,30),1) * 1.2 and c > ref(hhv(h,30),1) and v >= ref(ma(v,20),1) * 1.5 and c <= ref(hhv(h,30),1) * 1.05]]>
+	</PYTHON>
+</SYSTEM>

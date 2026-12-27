@@ -1,0 +1,51 @@
+// Abbr: STOK | Name: 盤中兆多維空間
+
+{仿盤中兆・多維空間（副圖指標，建議套用 5 分 K）}
+
+{1. 基礎量價與資金流計算}
+RV := IF(V > MA(V, 20) * 3, 3, V / (MA(V, 20) + 1));
+CLV := (2 * C - H - L) / (H - L + 0.01);
+CMF12 := SUM(CLV * V, 12) / (SUM(V, 12) + 1);
+
+LC := REF(C, 1);
+RSI5 := SMA(MAX(C - LC, 0), 5, 1) / (SMA(ABS(C - LC), 5, 1) + 0.0001) * 100;
+RSI10 := SMA(MAX(C - LC, 0), 10, 1) / (SMA(ABS(C - LC), 10, 1) + 0.0001) * 100;
+
+TP := (H + L + C) / 3;
+MFPOS := SUM(IF(TP > REF(TP, 1), TP * V, 0), 10);
+MFNEG := SUM(IF(TP < REF(TP, 1), TP * V, 0), 10);
+MFI10 := 100 - 100 / (1 + MFPOS / (MFNEG + 1));
+
+{2. 核心數值（紅綠柱、橘快線、紫慢線、藍階梯）}
+BARVAL := EMA((C - O) / (H - L + 0.01) * RV, 5) * 500 + CMF12 * 550;
+FASTVAL := EMA(CLV * RV, 2) * 280 + (RSI5 - 50) * 7;
+SLOWVAL := EMA(CLV * RV, 8) * 300 + (MFI10 - 50) * 5 + (RSI10 - 50) * 4;
+
+S1 := IF(C > EMA(C, 20), 100, -100);
+S2 := IF(CMF12 > 0.12, 100, IF(CMF12 < -0.12, -100, 0));
+S3 := IF(EMA(C, 5) > EMA(C, 15), IF(MFI10 > 55, 100, 0), IF(MFI10 < 45, -100, 0));
+STEPVAL := S1 + S2 + S3;
+
+{3. 水平基準線（+200 / 0 / -200）}
+強勢線: 200, COLORGRAY, DOTLINE;
+零軸: 0, COLORGRAY;
+弱勢線: -200, COLORGRAY, DOTLINE;
+
+{4. 繪製紅綠寬柱狀圖（主多空力道）}
+STICKLINE(BARVAL >= 0, 0, BARVAL, 2.5, 0), COLORRED;
+STICKLINE(BARVAL < 0, 0, BARVAL, 2.5, 0), COLORGREEN;
+主多空力道: BARVAL, COLORSTICK;
+
+{5. 繪製昨日同時段對照虛線（台指日盤 5 分 K 用 60，台股個股可改 54）}
+昨日對照: REF(BARVAL, 60), COLORLIGRAY, DOTLINE;
+
+{6. 繪製紫線、深藍階梯線、橘黃快線}
+中期力道: SLOWVAL, COLORMAGENTA, LINETHICK2;
+多維階梯: STEPVAL, COLORBLUE, LINETHICK2;
+短線動能: FASTVAL, COLORYELLOW, LINETHICK2;
+
+{7. 共振多空文字提示}
+BUYSIG := STEPVAL >= 200 AND BARVAL > 100 AND FASTVAL > SLOWVAL AND (REF(STEPVAL, 1) < 200 OR REF(BARVAL, 1) <= 100);
+SELLSIG := STEPVAL <= -200 AND BARVAL < -100 AND FASTVAL < SLOWVAL AND (REF(STEPVAL, 1) > -200 OR REF(BARVAL, 1) >= -100);
+DRAWTEXT(BUYSIG, 260, '多'), COLORRED;
+DRAWTEXT(SELLSIG, -280, '空'), COLORGREEN;

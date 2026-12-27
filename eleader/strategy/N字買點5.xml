@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SYSTEM>
+	<ARG>
+		<NODE TEXT='Arg1' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg2' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg3' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg4' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg5' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+	</ARG>
+	<PYTHONBUY>
+<![CDATA[(ref(hhv(h,10),1) > ref(hhv(h,30),11)) & (ref(llv(l,5),1) > ref(llv(l,40),1)) & (ref(llv(l,5),1) < ref(hhv(h,10),1) - (ref(hhv(h,10),1) - ref(llv(l,40),1)) * 0.382) & (c < ref(hhv(h,10),1)) & (c > ref(h,1)) & (c > o) & (c > ma(c,60)) & (ma(c,60) > ref(ma(c,60),5))]]>
+	</PYTHONBUY>
+	<PYTHONBUYSETT>
+<![CDATA[(c < ref(llv(l,5),1)) | (c > ref(hhv(h,10),1) + (ref(hhv(h,10),1) - ref(llv(l,5),1)))]]>
+	</PYTHONBUYSETT>
+	<PYTHONSELL>
+<![CDATA[(ref(llv(l,10),1) < ref(llv(l,30),11)) & (ref(hhv(h,5),1) < ref(hhv(h,40),1)) & (ref(hhv(h,5),1) > ref(llv(l,10),1) + (ref(hhv(h,40),1) - ref(llv(l,10),1)) * 0.382) & (c > ref(llv(l,10),1)) & (c < ref(l,1)) & (c < o) & (c < ma(c,60)) & (ma(c,60) < ref(ma(c,60),5))]]>
+	</PYTHONSELL>
+	<PYTHONSELLSETT>
+<![CDATA[(c > ref(hhv(h,5),1)) | (c < ref(llv(l,10),1) - (ref(hhv(h,5),1) - ref(llv(l,10),1)))]]>
+	</PYTHONSELLSETT>
+	<NOTE>
+<![CDATA[N pattern point 5, TX 3min, long+short, MA60 trend filter (no signal in range), max loss 100pt, flat before close]]>
+	</NOTE>
+	<STOPLOSS>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+	</STOPLOSS>
+	<USEFLAG>
+	</USEFLAG>
+	<USEID>
+	</USEID>
+	<USEDATE>
+	</USEDATE>
+	<ALERTDATE>
+	</ALERTDATE>
+	<OFFERUSER>
+	</OFFERUSER>
+</SYSTEM>

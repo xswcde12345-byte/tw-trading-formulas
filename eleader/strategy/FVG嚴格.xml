@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SYSTEM>
+	<ARG>
+		<NODE TEXT='Arg1' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg2' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg3' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg4' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg5' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+	</ARG>
+	<PYTHONBUY>
+<![CDATA[rng = h - l
+avgr = ma(rng, 10)[2]
+midr = rng[1]
+midbody = abs(c[1] - o[1])
+midok = (midr > 0) & (avgr > 0) & (midbody >= midr * 0.5) & (midr >= avgr)
+(l > h[2]) & ((l - h[2]) >= avgr * 0.1) & (c[1] > o[1]) & (midok) & (c > ma(c, 36))]]>
+	</PYTHONBUY>
+	<PYTHONBUYSETT>
+<![CDATA[c < ma(c, 10)]]>
+	</PYTHONBUYSETT>
+	<PYTHONSELL>
+<![CDATA[rng = h - l
+avgr = ma(rng, 10)[2]
+midr = rng[1]
+midbody = abs(c[1] - o[1])
+midok = (midr > 0) & (avgr > 0) & (midbody >= midr * 0.5) & (midr >= avgr)
+(h < l[2]) & ((l[2] - h) >= avgr * 0.1) & (c[1] < o[1]) & (midok) & (c < ma(c, 36))]]>
+	</PYTHONSELL>
+	<PYTHONSELLSETT>
+<![CDATA[c > ma(c, 10)]]>
+	</PYTHONSELLSETT>
+	<NOTE>
+<![CDATA[FVG嚴格 2026-12-18: strict FVG + 36MA trend filter + 50pt max stoploss]]>
+	</NOTE>
+	<STOPLOSS>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='1' DVALUE='50.00' NVALUE='1' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+	</STOPLOSS>
+	<USEFLAG>
+	</USEFLAG>
+	<USEID>
+	</USEID>
+	<USEDATE>
+	</USEDATE>
+	<ALERTDATE>
+	</ALERTDATE>
+	<OFFERUSER>
+	</OFFERUSER>
+</SYSTEM>

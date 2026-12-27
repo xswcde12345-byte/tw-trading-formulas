@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SYSTEM>
+	<ARG>
+		<NODE TEXT='Arg1' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg2' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg3' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg4' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg5' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+	</ARG>
+	<PYTHONBUY>
+<![CDATA[(iff(ref(v,1)>ref(ma(v,20),2)*2,ref(l,1),iff(ref(v,2)>ref(ma(v,20),3)*2,ref(l,2),iff(ref(v,3)>ref(ma(v,20),4)*2,ref(l,3),iff(ref(v,4)>ref(ma(v,20),5)*2,ref(l,4),iff(ref(v,5)>ref(ma(v,20),6)*2,ref(l,5),iff(ref(v,6)>ref(ma(v,20),7)*2,ref(l,6),iff(ref(v,7)>ref(ma(v,20),8)*2,ref(l,7),iff(ref(v,8)>ref(ma(v,20),9)*2,ref(l,8),iff(ref(v,9)>ref(ma(v,20),10)*2,ref(l,9),iff(ref(v,10)>ref(ma(v,20),11)*2,ref(l,10),0))))))))))>0) & (llv(l,5)<=iff(ref(v,1)>ref(ma(v,20),2)*2,ref(l,1),iff(ref(v,2)>ref(ma(v,20),3)*2,ref(l,2),iff(ref(v,3)>ref(ma(v,20),4)*2,ref(l,3),iff(ref(v,4)>ref(ma(v,20),5)*2,ref(l,4),iff(ref(v,5)>ref(ma(v,20),6)*2,ref(l,5),iff(ref(v,6)>ref(ma(v,20),7)*2,ref(l,6),iff(ref(v,7)>ref(ma(v,20),8)*2,ref(l,7),iff(ref(v,8)>ref(ma(v,20),9)*2,ref(l,8),iff(ref(v,9)>ref(ma(v,20),10)*2,ref(l,9),iff(ref(v,10)>ref(ma(v,20),11)*2,ref(l,10),0))))))))))+15) & (llv(c,5)>=iff(ref(v,1)>ref(ma(v,20),2)*2,ref(l,1),iff(ref(v,2)>ref(ma(v,20),3)*2,ref(l,2),iff(ref(v,3)>ref(ma(v,20),4)*2,ref(l,3),iff(ref(v,4)>ref(ma(v,20),5)*2,ref(l,4),iff(ref(v,5)>ref(ma(v,20),6)*2,ref(l,5),iff(ref(v,6)>ref(ma(v,20),7)*2,ref(l,6),iff(ref(v,7)>ref(ma(v,20),8)*2,ref(l,7),iff(ref(v,8)>ref(ma(v,20),9)*2,ref(l,8),iff(ref(v,9)>ref(ma(v,20),10)*2,ref(l,9),iff(ref(v,10)>ref(ma(v,20),11)*2,ref(l,10),0))))))))))) & (c>o) & (c>ref(h,1))]]>
+	</PYTHONBUY>
+	<PYTHONBUYSETT>
+<![CDATA[(iff(ref(v,1)>ref(ma(v,20),2)*2,ref(l,1),iff(ref(v,2)>ref(ma(v,20),3)*2,ref(l,2),iff(ref(v,3)>ref(ma(v,20),4)*2,ref(l,3),iff(ref(v,4)>ref(ma(v,20),5)*2,ref(l,4),iff(ref(v,5)>ref(ma(v,20),6)*2,ref(l,5),iff(ref(v,6)>ref(ma(v,20),7)*2,ref(l,6),iff(ref(v,7)>ref(ma(v,20),8)*2,ref(l,7),iff(ref(v,8)>ref(ma(v,20),9)*2,ref(l,8),iff(ref(v,9)>ref(ma(v,20),10)*2,ref(l,9),iff(ref(v,10)>ref(ma(v,20),11)*2,ref(l,10),0))))))))))>0) & (c<iff(ref(v,1)>ref(ma(v,20),2)*2,ref(l,1),iff(ref(v,2)>ref(ma(v,20),3)*2,ref(l,2),iff(ref(v,3)>ref(ma(v,20),4)*2,ref(l,3),iff(ref(v,4)>ref(ma(v,20),5)*2,ref(l,4),iff(ref(v,5)>ref(ma(v,20),6)*2,ref(l,5),iff(ref(v,6)>ref(ma(v,20),7)*2,ref(l,6),iff(ref(v,7)>ref(ma(v,20),8)*2,ref(l,7),iff(ref(v,8)>ref(ma(v,20),9)*2,ref(l,8),iff(ref(v,9)>ref(ma(v,20),10)*2,ref(l,9),iff(ref(v,10)>ref(ma(v,20),11)*2,ref(l,10),0))))))))))-10)]]>
+	</PYTHONBUYSETT>
+	<PYTHONSELL>
+<![CDATA[]]>
+	</PYTHONSELL>
+	<PYTHONSELLSETT>
+<![CDATA[]]>
+	</PYTHONSELLSETT>
+	<NOTE>
+<![CDATA[3分K 只做多 大量K低點支撐回測。停損請手動設：最大損失50點、獲利了結100點；開當沖收盤前平倉。研究用，回測不穩定]]>
+	</NOTE>
+	<STOPLOSS>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+	</STOPLOSS>
+	<USEFLAG>
+	</USEFLAG>
+	<USEID>
+	</USEID>
+	<USEDATE>
+	</USEDATE>
+	<ALERTDATE>
+	</ALERTDATE>
+	<OFFERUSER>
+	</OFFERUSER>
+</SYSTEM>

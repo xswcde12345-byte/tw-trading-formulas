@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SYSTEM>
+	<ARG>
+		<NODE TEXT='Arg1' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg2' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg3' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg4' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg5' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+	</ARG>
+	<PYTHONBUY>
+<![CDATA[(cross(ma(c,8),ma(c,33))) & (ma(c,33)>ma(c,33)[3]) & (c-ma(c,33)>10)]]>
+	</PYTHONBUY>
+	<PYTHONBUYSETT>
+<![CDATA[cross(ma(c,33), ma(c,8))]]>
+	</PYTHONBUYSETT>
+	<PYTHONSELL>
+<![CDATA[(cross(ma(c,33),ma(c,8))) & (ma(c,33)<ma(c,33)[3]) & (ma(c,33)-c>10)]]>
+	</PYTHONSELL>
+	<PYTHONSELLSETT>
+<![CDATA[cross(ma(c,8),ma(c,33))]]>
+	</PYTHONSELLSETT>
+	<NOTE>
+<![CDATA[]]>
+	</NOTE>
+	<STOPLOSS>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='60.00' NVALUE='1' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+	</STOPLOSS>
+	<USEFLAG>
+	</USEFLAG>
+	<USEID>
+	</USEID>
+	<USEDATE>
+	</USEDATE>
+	<ALERTDATE>
+	</ALERTDATE>
+	<OFFERUSER>
+	</OFFERUSER>
+</SYSTEM>

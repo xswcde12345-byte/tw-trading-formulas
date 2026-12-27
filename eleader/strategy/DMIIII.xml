@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SYSTEM>
+	<ARG>
+		<NODE TEXT='Arg1' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg2' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg3' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg4' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg5' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+	</ARG>
+	<PYTHONBUY>
+<![CDATA[n = 11
+mm = 11
+tr1 = ema(max3(h-l, abs(h-c[1]), abs(l-c[1])), n)
+hd = h - h[1]
+ld = l[1] - l
+pdi = ema(iff(hd>ld, iff(hd>0, hd, 0), 0), n)*100/tr1
+mdi = ema(iff(ld>hd, iff(ld>0, ld, 0), 0), n)*100/tr1
+a1 = ema(abs(mdi-pdi)/(mdi+pdi+0.0001)*100, mm)
+a2 = ema(a1, mm)
+(cross(a1, a2)) & (pdi > mdi) & (c > ma(c, 36))]]>
+	</PYTHONBUY>
+	<PYTHONBUYSETT>
+<![CDATA[n = 11
+mm = 11
+tr1 = ema(max3(h-l, abs(h-c[1]), abs(l-c[1])), n)
+hd = h - h[1]
+ld = l[1] - l
+pdi = ema(iff(hd>ld, iff(hd>0, hd, 0), 0), n)*100/tr1
+mdi = ema(iff(ld>hd, iff(ld>0, ld, 0), 0), n)*100/tr1
+a1 = ema(abs(mdi-pdi)/(mdi+pdi+0.0001)*100, mm)
+a2 = ema(a1, mm)
+cross(a2, a1)]]>
+	</PYTHONBUYSETT>
+	<PYTHONSELL>
+<![CDATA[n = 11
+mm = 11
+tr1 = ema(max3(h-l, abs(h-c[1]), abs(l-c[1])), n)
+hd = h - h[1]
+ld = l[1] - l
+pdi = ema(iff(hd>ld, iff(hd>0, hd, 0), 0), n)*100/tr1
+mdi = ema(iff(ld>hd, iff(ld>0, ld, 0), 0), n)*100/tr1
+a1 = ema(abs(mdi-pdi)/(mdi+pdi+0.0001)*100, mm)
+a2 = ema(a1, mm)
+(cross(a1, a2)) & (pdi < mdi) & (c < ma(c, 36))]]>
+	</PYTHONSELL>
+	<PYTHONSELLSETT>
+<![CDATA[n = 11
+mm = 11
+tr1 = ema(max3(h-l, abs(h-c[1]), abs(l-c[1])), n)
+hd = h - h[1]
+ld = l[1] - l
+pdi = ema(iff(hd>ld, iff(hd>0, hd, 0), 0), n)*100/tr1
+mdi = ema(iff(ld>hd, iff(ld>0, ld, 0), 0), n)*100/tr1
+a1 = ema(abs(mdi-pdi)/(mdi+pdi+0.0001)*100, mm)
+a2 = ema(a1, mm)
+cross(a2, a1)]]>
+	</PYTHONSELLSETT>
+	<NOTE>
+<![CDATA[]]>
+	</NOTE>
+	<STOPLOSS>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='1' DVALUE='50.00' NVALUE='1' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+	</STOPLOSS>
+	<USEFLAG>
+	</USEFLAG>
+	<USEID>
+	</USEID>
+	<USEDATE>
+	</USEDATE>
+	<ALERTDATE>
+	</ALERTDATE>
+	<OFFERUSER>
+	</OFFERUSER>
+</SYSTEM>

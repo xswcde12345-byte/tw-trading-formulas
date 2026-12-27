@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SYSTEM>
+	<ARG>
+		<NODE TEXT='Arg1' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg2' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg3' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg4' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+		<NODE TEXT='Arg5' ARG='0' MIN='0' MAX='0' STEP='0'>
+		</NODE>
+	</ARG>
+	<PYTHONBUY>
+<![CDATA[tr1 = ema(truerange(), 11)
+hd = h - h[1]
+ld = l[1] - l
+dmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)
+dmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)
+pdi = dmp * 100 / tr1
+mdi = dmm * 100 / tr1
+adiff = iff(mdi >= pdi, mdi - pdi, pdi - mdi)
+a1 = ema(adiff / (mdi + pdi) * 100, 11)
+a2 = ema(a1, 11)
+fk = stochfastk(5)
+fd = stochfastd(5, 3)
+(pdi >= mdi) & (a1 > a2) & (a1 > a1[1]) & (cross(fk, fd)) & (fk[1] <= 30)]]>
+	</PYTHONBUY>
+	<PYTHONBUYSETT>
+<![CDATA[tr1 = ema(truerange(), 11)
+hd = h - h[1]
+ld = l[1] - l
+dmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)
+dmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)
+pdi = dmp * 100 / tr1
+mdi = dmm * 100 / tr1
+adiff = iff(mdi >= pdi, mdi - pdi, pdi - mdi)
+a1 = ema(adiff / (mdi + pdi) * 100, 11)
+a2 = ema(a1, 11)
+fk = stochfastk(5)
+fd = stochfastd(5, 3)
+(pdi < mdi) & (a1 > a2) & (a1 > a1[1]) & (cross(fd, fk)) & (fk[1] >= 70)]]>
+	</PYTHONBUYSETT>
+	<PYTHONSELL>
+<![CDATA[tr1 = ema(truerange(), 11)
+hd = h - h[1]
+ld = l[1] - l
+dmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)
+dmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)
+pdi = dmp * 100 / tr1
+mdi = dmm * 100 / tr1
+adiff = iff(mdi >= pdi, mdi - pdi, pdi - mdi)
+a1 = ema(adiff / (mdi + pdi) * 100, 11)
+a2 = ema(a1, 11)
+fk = stochfastk(5)
+fd = stochfastd(5, 3)
+(pdi < mdi) & (a1 > a2) & (a1 > a1[1]) & (cross(fd, fk)) & (fk[1] >= 70)]]>
+	</PYTHONSELL>
+	<PYTHONSELLSETT>
+<![CDATA[tr1 = ema(truerange(), 11)
+hd = h - h[1]
+ld = l[1] - l
+dmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)
+dmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)
+pdi = dmp * 100 / tr1
+mdi = dmm * 100 / tr1
+adiff = iff(mdi >= pdi, mdi - pdi, pdi - mdi)
+a1 = ema(adiff / (mdi + pdi) * 100, 11)
+a2 = ema(a1, 11)
+fk = stochfastk(5)
+fd = stochfastd(5, 3)
+(pdi >= mdi) & (a1 > a2) & (a1 > a1[1]) & (cross(fk, fd)) & (fk[1] <= 30)]]>
+	</PYTHONSELLSETT>
+	<NOTE>
+<![CDATA[DMII(11,11) A1>A2 up + FastKD(5,3) 30/70 cross, 3m all-session, SL 1.0% TP 2.5%]]>
+	</NOTE>
+	<STOPLOSS>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='1' DVALUE='1.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='1' DVALUE='2.50' NVALUE='0' PERIOD='0'>
+		</NODE>
+		<NODE USE='0' DVALUE='0.00' NVALUE='0' PERIOD='0'>
+		</NODE>
+	</STOPLOSS>
+	<USEFLAG>
+	</USEFLAG>
+	<USEID>
+	</USEID>
+	<USEDATE>
+	</USEDATE>
+	<ALERTDATE>
+	</ALERTDATE>
+	<OFFERUSER>
+	</OFFERUSER>
+</SYSTEM>

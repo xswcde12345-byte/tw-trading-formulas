@@ -1,0 +1,424 @@
+{
+  "updated_at": "2026-12-27 12:43:57",
+  "eleader": [
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/DMIIII.xml",
+      "name": "DMIIII",
+      "stoploss": [
+        "最大損失=50.00pt"
+      ],
+      "note": "",
+      "buy": "n = 11\nmm = 11\ntr1 = ema(max3(h-l, abs(h-c[1]), abs(l-c[1])), n)\nhd = h - h[1]\nld = l[1] - l\npdi = ema(iff(hd>ld, iff(hd>0, hd, 0), 0), n)*100/tr1\nmdi = ema(iff(ld>hd, iff(ld>0, ld, 0), 0), n)*100/tr1\na1 = ema(abs(mdi-pdi)/(mdi+pdi+0.0001)*100, mm)\na2 = ema(a1, mm)\n(cross(a1, a2)) & (pdi > mdi) & (c > ma(c, 36))",
+      "buy_exit": "n = 11\nmm = 11\ntr1 = ema(max3(h-l, abs(h-c[1]), abs(l-c[1])), n)\nhd = h - h[1]\nld = l[1] - l\npdi = ema(iff(hd>ld, iff(hd>0, hd, 0), 0), n)*100/tr1\nmdi = ema(iff(ld>hd, iff(ld>0, ld, 0), 0), n)*100/tr1\na1 = ema(abs(mdi-pdi)/(mdi+pdi+0.0001)*100, mm)\na2 = ema(a1, mm)\ncross(a2, a1)",
+      "sell": "n = 11\nmm = 11\ntr1 = ema(max3(h-l, abs(h-c[1]), abs(l-c[1])), n)\nhd = h - h[1]\nld = l[1] - l\npdi = ema(iff(hd>ld, iff(hd>0, hd, 0), 0), n)*100/tr1\nmdi = ema(iff(ld>hd, iff(ld>0, ld, 0), 0), n)*100/tr1\na1 = ema(abs(mdi-pdi)/(mdi+pdi+0.0001)*100, mm)\na2 = ema(a1, mm)\n(cross(a1, a2)) & (pdi < mdi) & (c < ma(c, 36))",
+      "sell_exit": "n = 11\nmm = 11\ntr1 = ema(max3(h-l, abs(h-c[1]), abs(l-c[1])), n)\nhd = h - h[1]\nld = l[1] - l\npdi = ema(iff(hd>ld, iff(hd>0, hd, 0), 0), n)*100/tr1\nmdi = ema(iff(ld>hd, iff(ld>0, ld, 0), 0), n)*100/tr1\na1 = ema(abs(mdi-pdi)/(mdi+pdi+0.0001)*100, mm)\na2 = ema(a1, mm)\ncross(a2, a1)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/DMII_FKD_3M.xml",
+      "name": "DMII_FKD_3M",
+      "stoploss": [
+        "最大損失=1.00%",
+        "目標獲利=2.50%"
+      ],
+      "note": "DMII(11,11) A1>A2 up + FastKD(5,3) 30/70 cross, 3m all-session, SL 1.0% TP 2.5%",
+      "buy": "tr1 = ema(truerange(), 11)\nhd = h - h[1]\nld = l[1] - l\ndmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)\ndmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)\npdi = dmp * 100 / tr1\nmdi = dmm * 100 / tr1\nadiff = iff(mdi >= pdi, mdi - pdi, pdi - mdi)\na1 = ema(adiff / (mdi + pdi) * 100, 11)\na2 = ema(a1, 11)\nfk = stochfastk(5)\nfd = stochfastd(5, 3)\n(pdi >= mdi) & (a1 > a2) & (a1 > a1[1]) & (cross(fk, fd)) & (fk[1] <= 30)",
+      "buy_exit": "tr1 = ema(truerange(), 11)\nhd = h - h[1]\nld = l[1] - l\ndmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)\ndmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)\npdi = dmp * 100 / tr1\nmdi = dmm * 100 / tr1\nadiff = iff(mdi >= pdi, mdi - pdi, pdi - mdi)\na1 = ema(adiff / (mdi + pdi) * 100, 11)\na2 = ema(a1, 11)\nfk = stochfastk(5)\nfd = stochfastd(5, 3)\n(pdi < mdi) & (a1 > a2) & (a1 > a1[1]) & (cross(fd, fk)) & (fk[1] >= 70)",
+      "sell": "tr1 = ema(truerange(), 11)\nhd = h - h[1]\nld = l[1] - l\ndmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)\ndmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)\npdi = dmp * 100 / tr1\nmdi = dmm * 100 / tr1\nadiff = iff(mdi >= pdi, mdi - pdi, pdi - mdi)\na1 = ema(adiff / (mdi + pdi) * 100, 11)\na2 = ema(a1, 11)\nfk = stochfastk(5)\nfd = stochfastd(5, 3)\n(pdi < mdi) & (a1 > a2) & (a1 > a1[1]) & (cross(fd, fk)) & (fk[1] >= 70)",
+      "sell_exit": "tr1 = ema(truerange(), 11)\nhd = h - h[1]\nld = l[1] - l\ndmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)\ndmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)\npdi = dmp * 100 / tr1\nmdi = dmm * 100 / tr1\nadiff = iff(mdi >= pdi, mdi - pdi, pdi - mdi)\na1 = ema(adiff / (mdi + pdi) * 100, 11)\na2 = ema(a1, 11)\nfk = stochfastk(5)\nfd = stochfastd(5, 3)\n(pdi >= mdi) & (a1 > a2) & (a1 > a1[1]) & (cross(fk, fd)) & (fk[1] <= 30)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/DMII_FKD_5M.xml",
+      "name": "DMII_FKD_5M",
+      "stoploss": [
+        "最大損失=0.80%",
+        "目標獲利=2.00%"
+      ],
+      "note": "DMII(11,11) A1 up + FastKD(5,3) 20/80 cross, 5m all-session, SL 0.8% TP 2.0%",
+      "buy": "tr1 = ema(truerange(), 11)\nhd = h - h[1]\nld = l[1] - l\ndmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)\ndmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)\npdi = dmp * 100 / tr1\nmdi = dmm * 100 / tr1\nadiff = iff(mdi >= pdi, mdi - pdi, pdi - mdi)\na1 = ema(adiff / (mdi + pdi) * 100, 11)\nfk = stochfastk(5)\nfd = stochfastd(5, 3)\n(pdi >= mdi) & (a1 > a1[1]) & (cross(fk, fd)) & (fk[1] <= 20)",
+      "buy_exit": "tr1 = ema(truerange(), 11)\nhd = h - h[1]\nld = l[1] - l\ndmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)\ndmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)\npdi = dmp * 100 / tr1\nmdi = dmm * 100 / tr1\nadiff = iff(mdi >= pdi, mdi - pdi, pdi - mdi)\na1 = ema(adiff / (mdi + pdi) * 100, 11)\nfk = stochfastk(5)\nfd = stochfastd(5, 3)\n(pdi < mdi) & (a1 > a1[1]) & (cross(fd, fk)) & (fk[1] >= 80)",
+      "sell": "tr1 = ema(truerange(), 11)\nhd = h - h[1]\nld = l[1] - l\ndmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)\ndmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)\npdi = dmp * 100 / tr1\nmdi = dmm * 100 / tr1\nadiff = iff(mdi >= pdi, mdi - pdi, pdi - mdi)\na1 = ema(adiff / (mdi + pdi) * 100, 11)\nfk = stochfastk(5)\nfd = stochfastd(5, 3)\n(pdi < mdi) & (a1 > a1[1]) & (cross(fd, fk)) & (fk[1] >= 80)",
+      "sell_exit": "tr1 = ema(truerange(), 11)\nhd = h - h[1]\nld = l[1] - l\ndmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)\ndmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)\npdi = dmp * 100 / tr1\nmdi = dmm * 100 / tr1\nadiff = iff(mdi >= pdi, mdi - pdi, pdi - mdi)\na1 = ema(adiff / (mdi + pdi) * 100, 11)\nfk = stochfastk(5)\nfd = stochfastd(5, 3)\n(pdi >= mdi) & (a1 > a1[1]) & (cross(fk, fd)) & (fk[1] <= 20)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/FVG嚴格.xml",
+      "name": "FVG嚴格",
+      "stoploss": [
+        "最大損失=50.00pt"
+      ],
+      "note": "FVG嚴格 2026-12-18: strict FVG + 36MA trend filter + 50pt max stoploss",
+      "buy": "rng = h - l\navgr = ma(rng, 10)[2]\nmidr = rng[1]\nmidbody = abs(c[1] - o[1])\nmidok = (midr > 0) & (avgr > 0) & (midbody >= midr * 0.5) & (midr >= avgr)\n(l > h[2]) & ((l - h[2]) >= avgr * 0.1) & (c[1] > o[1]) & (midok) & (c > ma(c, 36))",
+      "buy_exit": "c < ma(c, 10)",
+      "sell": "rng = h - l\navgr = ma(rng, 10)[2]\nmidr = rng[1]\nmidbody = abs(c[1] - o[1])\nmidok = (midr > 0) & (avgr > 0) & (midbody >= midr * 0.5) & (midr >= avgr)\n(h < l[2]) & ((l[2] - h) >= avgr * 0.1) & (c[1] < o[1]) & (midok) & (c < ma(c, 36))",
+      "sell_exit": "c > ma(c, 10)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/FVG量.xml",
+      "name": "FVG量",
+      "stoploss": [
+        "最大損失=50.00pt"
+      ],
+      "note": "SuperTrend approx ATR10 x3, 20 bars, 1min, day session",
+      "buy": "(c > hhv(h,30)[1]) & (v > ma(v,20)*3) & (c > o) & (c-l > (h-l)*0.8) & (c > ma(c,20)) & (l > h[2])",
+      "buy_exit": "c < ma(c,10)",
+      "sell": "(c < o) & (h-c > (h-l)*0.8) & (c < ma(c,20)) & (h < l[2])",
+      "sell_exit": "c > ma(c,10)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/GROK的3分.xml",
+      "name": "GROK的3分",
+      "stoploss": [],
+      "note": "",
+      "buy": "cross(ma(c,5), ma(c,20)) and c > ma(c,20)",
+      "buy_exit": "cross(ma(c,20), ma(c,5))",
+      "sell": "cross(ma(c,20), ma(c,5)) and c < ma(c,20)",
+      "sell_exit": "cross(ma(c,5), ma(c,20))"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/N字買點3.xml",
+      "name": "N字買點3",
+      "stoploss": [],
+      "note": "N pattern point 5 + MA20 filter (v3d, plain and syntax like N5), TX 3min, long+short, max loss 100pt",
+      "buy": "(ref(hhv(h,10),1) > ref(hhv(h,30),11)) & (ref(llv(l,5),1) > ref(llv(l,40),1)) & (ref(llv(l,5),1) < ref(hhv(h,10),1) - (ref(hhv(h,10),1) - ref(llv(l,40),1)) * 0.382) & (c < ref(hhv(h,10),1)) & (c > ref(h,1)) & (c > o) & (c > ma(c,60)) & (ma(c,60) > ref(ma(c,60),5)) & (c > ma(c,20))",
+      "buy_exit": "(c < ref(llv(l,5),1)) | (c > ref(hhv(h,10),1) + (ref(hhv(h,10),1) - ref(llv(l,5),1)))",
+      "sell": "(ref(llv(l,10),1) < ref(llv(l,30),11)) & (ref(hhv(h,5),1) < ref(hhv(h,40),1)) & (ref(hhv(h,5),1) > ref(llv(l,10),1) + (ref(hhv(h,40),1) - ref(llv(l,10),1)) * 0.382) & (c > ref(llv(l,10),1)) & (c < ref(l,1)) & (c < o) & (c < ma(c,60)) & (ma(c,60) < ref(ma(c,60),5)) & (c < ma(c,20))",
+      "sell_exit": "(c > ref(hhv(h,5),1)) | (c < ref(llv(l,10),1) - (ref(hhv(h,5),1) - ref(llv(l,10),1)))"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/N字買點5.xml",
+      "name": "N字買點5",
+      "stoploss": [],
+      "note": "N pattern point 5, TX 3min, long+short, MA60 trend filter (no signal in range), max loss 100pt, flat before close",
+      "buy": "(ref(hhv(h,10),1) > ref(hhv(h,30),11)) & (ref(llv(l,5),1) > ref(llv(l,40),1)) & (ref(llv(l,5),1) < ref(hhv(h,10),1) - (ref(hhv(h,10),1) - ref(llv(l,40),1)) * 0.382) & (c < ref(hhv(h,10),1)) & (c > ref(h,1)) & (c > o) & (c > ma(c,60)) & (ma(c,60) > ref(ma(c,60),5))",
+      "buy_exit": "(c < ref(llv(l,5),1)) | (c > ref(hhv(h,10),1) + (ref(hhv(h,10),1) - ref(llv(l,5),1)))",
+      "sell": "(ref(llv(l,10),1) < ref(llv(l,30),11)) & (ref(hhv(h,5),1) < ref(hhv(h,40),1)) & (ref(hhv(h,5),1) > ref(llv(l,10),1) + (ref(hhv(h,40),1) - ref(llv(l,10),1)) * 0.382) & (c > ref(llv(l,10),1)) & (c < ref(l,1)) & (c < o) & (c < ma(c,60)) & (ma(c,60) < ref(ma(c,60),5))",
+      "sell_exit": "(c > ref(hhv(h,5),1)) | (c < ref(llv(l,10),1) - (ref(hhv(h,5),1) - ref(llv(l,10),1)))"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/SQZ15.xml",
+      "name": "SQZ15",
+      "stoploss": [],
+      "note": "SQZ15 BB squeeze breakout, 15min, TX day session. Stop 130pt, flat by 13:25 manually",
+      "buy": "cross(c,bollbandtop(20,2)) and llv((bollbandtop(20,2)-bollbandbot(20,2))/ma(c,20),8) <= llv((bollbandtop(20,2)-bollbandbot(20,2))/ma(c,20),100)[8]*1.15",
+      "buy_exit": "c < ma(c,20)",
+      "sell": "cross(bollbandbot(20,2),c) and llv((bollbandtop(20,2)-bollbandbot(20,2))/ma(c,20),8) <= llv((bollbandtop(20,2)-bollbandbot(20,2))/ma(c,20),100)[8]*1.15",
+      "sell_exit": "c > ma(c,20)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/ma_cross.xml",
+      "name": "ma_cross",
+      "stoploss": [],
+      "note": "",
+      "buy": "cross(ma(c,5), ma(c,20))",
+      "buy_exit": "cross(ma(c,20), ma(c,5))",
+      "sell": "",
+      "sell_exit": ""
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/大量支撐回測.xml",
+      "name": "大量支撐回測",
+      "stoploss": [],
+      "note": "3分K 只做多 大量K低點支撐回測。停損請手動設：最大損失50點、獲利了結100點；開當沖收盤前平倉。研究用，回測不穩定",
+      "buy": "(iff(ref(v,1)>ref(ma(v,20),2)*2,ref(l,1),iff(ref(v,2)>ref(ma(v,20),3)*2,ref(l,2),iff(ref(v,3)>ref(ma(v,20),4)*2,ref(l,3),iff(ref(v,4)>ref(ma(v,20),5)*2,ref(l,4),iff(ref(v,5)>ref(ma(v,20),6)*2,ref(l,5),iff(ref(v,6)>ref(ma(v,20),7)*2,ref(l,6),iff(ref(v,7)>ref(ma(v,20),8)*2,ref(l,7),iff(ref(v,8)>ref(ma(v,20),9)*2,ref(l,8),iff(ref(v,9)>ref(ma(v,20),10)*2,ref(l,9),iff(ref(v,10)>ref(ma(v,20),11)*2,ref(l,10),0))))))))))>0) & (llv(l,5)<=iff(ref(v,1)>ref(ma(v,20),2)*2,ref(l,1),iff(ref(v,2)>ref(ma(v,20),3)*2,ref(l,2),iff(ref(v,3)>ref(ma(v,20),4)*2,ref(l,3),iff(ref(v,4)>ref(ma(v,20),5)*2,ref(l,4),iff(ref(v,5)>ref(ma(v,20),6)*2,ref(l,5),iff(ref(v,6)>ref(ma(v,20),7)*2,ref(l,6),iff(ref(v,7)>ref(ma(v,20),8)*2,ref(l,7),iff(ref(v,8)>ref(ma(v,20),9)*2,ref(l,8),iff(ref(v,9)>ref(ma(v,20),10)*2,ref(l,9),iff(ref(v,10)>ref(ma(v,20),11)*2,ref(l,10),0))))))))))+15) & (llv(c,5)>=iff(ref(v,1)>ref(ma(v,20),2)*2,ref(l,1),iff(ref(v,2)>ref(ma(v,20),3)*2,ref(l,2),iff(ref(v,3)>ref(ma(v,20),4)*2,ref(l,3),iff(ref(v,4)>ref(ma(v,20),5)*2,ref(l,4),iff(ref(v,5)>ref(ma(v,20),6)*2,ref(l,5),iff(ref(v,6)>ref(ma(v,20),7)*2,ref(l,6),iff(ref(v,7)>ref(ma(v,20),8)*2,ref(l,7),iff(ref(v,8)>ref(ma(v,20),9)*2,ref(l,8),iff(ref(v,9)>ref(ma(v,20),10)*2,ref(l,9),iff(ref(v,10)>ref(ma(v,20),11)*2,ref(l,10),0))))))))))) & (c>o) & (c>ref(h,1))",
+      "buy_exit": "(iff(ref(v,1)>ref(ma(v,20),2)*2,ref(l,1),iff(ref(v,2)>ref(ma(v,20),3)*2,ref(l,2),iff(ref(v,3)>ref(ma(v,20),4)*2,ref(l,3),iff(ref(v,4)>ref(ma(v,20),5)*2,ref(l,4),iff(ref(v,5)>ref(ma(v,20),6)*2,ref(l,5),iff(ref(v,6)>ref(ma(v,20),7)*2,ref(l,6),iff(ref(v,7)>ref(ma(v,20),8)*2,ref(l,7),iff(ref(v,8)>ref(ma(v,20),9)*2,ref(l,8),iff(ref(v,9)>ref(ma(v,20),10)*2,ref(l,9),iff(ref(v,10)>ref(ma(v,20),11)*2,ref(l,10),0))))))))))>0) & (c<iff(ref(v,1)>ref(ma(v,20),2)*2,ref(l,1),iff(ref(v,2)>ref(ma(v,20),3)*2,ref(l,2),iff(ref(v,3)>ref(ma(v,20),4)*2,ref(l,3),iff(ref(v,4)>ref(ma(v,20),5)*2,ref(l,4),iff(ref(v,5)>ref(ma(v,20),6)*2,ref(l,5),iff(ref(v,6)>ref(ma(v,20),7)*2,ref(l,6),iff(ref(v,7)>ref(ma(v,20),8)*2,ref(l,7),iff(ref(v,8)>ref(ma(v,20),9)*2,ref(l,8),iff(ref(v,9)>ref(ma(v,20),10)*2,ref(l,9),iff(ref(v,10)>ref(ma(v,20),11)*2,ref(l,10),0))))))))))-10)",
+      "sell": "",
+      "sell_exit": ""
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/平台突破.xml",
+      "name": "平台突破",
+      "stoploss": [],
+      "note": "",
+      "buy": "((ref(hhv(h,20),1)-ref(llv(l,20),1))>=ref(llv(l,20),1)*0.15) & ((ref(hhv(h,20),1)-ref(llv(l,20),1))<=ref(llv(l,20),1)*0.25) & (c>ref(hhv(h,20),1)) & (c>=ref(c,1)*1.07) & ((h-c)<=(h-l)*0.1) & (v>=ref(ma(v,20),1)*2) & (v>=1000) & (ma(c,20)>ma(c,60))",
+      "buy_exit": "c<ma(c,20)",
+      "sell": "",
+      "sell_exit": ""
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/快速KD_MAO_15M.xml",
+      "name": "快速KD_MAO_15M",
+      "stoploss": [],
+      "note": "快速KD(5,3) + MAO(5,20) 順勢策略（建議套用 15 分 K）",
+      "buy": "mao = ma(c, 5) - ma(c, 20)\nfk = stochfastk(5)\nfd = stochfastd(5, 3)\n(mao > 0) & (cross(fk, fd))",
+      "buy_exit": "ma(c, 5) < ma(c, 20)",
+      "sell": "mao = ma(c, 5) - ma(c, 20)\nfk = stochfastk(5)\nfd = stochfastd(5, 3)\n(mao < 0) & (cross(fd, fk))",
+      "sell_exit": "ma(c, 5) > ma(c, 20)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/期貨3分.xml",
+      "name": "期貨3分",
+      "stoploss": [],
+      "note": "",
+      "buy": "(cross(ma(c,8),ma(c,33))) & (ma(c,33)>ma(c,33)[3]) & (c-ma(c,33)>10)",
+      "buy_exit": "cross(ma(c,33), ma(c,8))",
+      "sell": "(cross(ma(c,33),ma(c,8))) & (ma(c,33)<ma(c,33)[3]) & (ma(c,33)-c>10)",
+      "sell_exit": "cross(ma(c,8),ma(c,33))"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/期貨冠2.xml",
+      "name": "期貨冠2",
+      "stoploss": [
+        "最大損失=150.00pt"
+      ],
+      "note": "SuperTrend approx ATR10 x3, 20 bars, 1min, day session",
+      "buy": "(abs(ema(c,20)-ema(c,60)) > 0.5*atr(14)) & (c > ref(llv((h+l)/2 + 4.5*atr(14), 14), 1)) & (c > ema(c,100))",
+      "buy_exit": "c < ref(hhv((h+l)/2 - 4.5*atr(14), 14), 1)",
+      "sell": "(abs(ema(c,20)-ema(c,60)) > 0.5*atr(14)) & (c < ref(hhv((h+l)/2 - 4.5*atr(14), 14), 1)) & (c < ema(c,100))",
+      "sell_exit": "c > ref(llv((h+l)/2 + 4.5*atr(14), 14), 1)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/期貨冠軍_雙引擎.xml",
+      "name": "期貨冠軍_雙引擎",
+      "stoploss": [],
+      "note": "期貨冠軍【雙引擎版：順勢突破 + 盤整0.382】（5分K全盤/日盤，完全使用 & / | / ~ 合規語法）。\n引擎一（順勢盤：|EMA20-EMA60| > 0.5*EMA_ATR14）：突破 4.5*ATR14 通道且順 EMA100 進場，跌破/突破反向 ATR 通道出場。\n引擎二（盤整盤）：創25根極值後突破 0.236 進場，破前5根極值或達 0.382 出場。\n出場透過 barsince 自動辨識進場來源，避免順勢單被盤整 0.382 提早洗出；如需固定停損點數可在停損視窗勾選最大損失。",
+      "buy": "ll5 = llv(l, 5)\nhh5 = hhv(h, 5)\nhh25 = hhv(h, 25)\nll25 = llv(l, 25)\nb236 = ll5 + (hh25 - ll5) * 0.236\ns236 = hh5 - (hh5 - ll25) * 0.236\ne20 = ema(c, 20)\ne60 = ema(c, 60)\ne100 = ema(c, 100)\ntr1 = max3(h - l, abs(h - ref(c, 1)), abs(l - ref(c, 1)))\natr14 = ema(tr1, 14)\nmid = (h + l) / 2\nup_atr = llv(mid + 4.5 * atr14, 14)\nis_trend = abs(e20 - e60) > 0.5 * atr14\nis_range = abs(e20 - e60) <= 0.5 * atr14\ntb_raw = (is_trend) & (c > ref(up_atr, 1)) & (c > e100)\ntb_prev = (abs(ref(e20, 1) - ref(e60, 1)) > 0.5 * ref(atr14, 1)) & (ref(c, 1) > ref(up_atr, 2)) & (ref(c, 1) > ref(e100, 1))\nt_buy = (tb_raw) & (~(tb_prev))\nrb0 = (is_range) & (ll5 < ref(llv(l, 20), 5)) & (c > b236) & (ref(c, 1) <= ref(b236, 1))\nrs0 = (is_range) & (hh5 > ref(hhv(h, 20), 5)) & (c < s236) & (ref(c, 1) >= ref(s236, 1))\nr_buy = (rb0) & (~(rs0))\n(t_buy) | (r_buy)",
+      "buy_exit": "ll5 = llv(l, 5)\nhh5 = hhv(h, 5)\nhh25 = hhv(h, 25)\nll25 = llv(l, 25)\nb236 = ll5 + (hh25 - ll5) * 0.236\nb382 = ll5 + (hh25 - ll5) * 0.382\ns236 = hh5 - (hh5 - ll25) * 0.236\ne20 = ema(c, 20)\ne60 = ema(c, 60)\ne100 = ema(c, 100)\ntr1 = max3(h - l, abs(h - ref(c, 1)), abs(l - ref(c, 1)))\natr14 = ema(tr1, 14)\nmid = (h + l) / 2\nup_atr = llv(mid + 4.5 * atr14, 14)\ndn_atr = hhv(mid - 4.5 * atr14, 14)\nis_trend = abs(e20 - e60) > 0.5 * atr14\nis_range = abs(e20 - e60) <= 0.5 * atr14\ntb_raw = (is_trend) & (c > ref(up_atr, 1)) & (c > e100)\ntb_prev = (abs(ref(e20, 1) - ref(e60, 1)) > 0.5 * ref(atr14, 1)) & (ref(c, 1) > ref(up_atr, 2)) & (ref(c, 1) > ref(e100, 1))\nt_buy = (tb_raw) & (~(tb_prev))\nrb0 = (is_range) & (ll5 < ref(llv(l, 20), 5)) & (c > b236) & (ref(c, 1) <= ref(b236, 1))\nrs0 = (is_range) & (hh5 > ref(hhv(h, 20), 5)) & (c < s236) & (ref(c, 1) >= ref(s236, 1))\nr_buy = (rb0) & (~(rs0))\nbt0 = barsince(t_buy)\nbr0 = barsince(r_buy)\ntbd = iff(t_buy, 0, iff(bt0 > 0, bt0, 99999))\nrbd = iff(r_buy, 0, iff(br0 > 0, br0, 99999))\nfrom_t = (tbd <= rbd) & (tbd < 99999)\n((from_t) & (c < ref(dn_atr, 1))) | ((~(from_t)) & ((c < ref(ll5, 1)) | (c > b382)))",
+      "sell": "ll5 = llv(l, 5)\nhh5 = hhv(h, 5)\nhh25 = hhv(h, 25)\nll25 = llv(l, 25)\nb236 = ll5 + (hh25 - ll5) * 0.236\ns236 = hh5 - (hh5 - ll25) * 0.236\ne20 = ema(c, 20)\ne60 = ema(c, 60)\ne100 = ema(c, 100)\ntr1 = max3(h - l, abs(h - ref(c, 1)), abs(l - ref(c, 1)))\natr14 = ema(tr1, 14)\nmid = (h + l) / 2\ndn_atr = hhv(mid - 4.5 * atr14, 14)\nis_trend = abs(e20 - e60) > 0.5 * atr14\nis_range = abs(e20 - e60) <= 0.5 * atr14\nts_raw = (is_trend) & (c < ref(dn_atr, 1)) & (c < e100)\nts_prev = (abs(ref(e20, 1) - ref(e60, 1)) > 0.5 * ref(atr14, 1)) & (ref(c, 1) < ref(dn_atr, 2)) & (ref(c, 1) < ref(e100, 1))\nt_sell = (ts_raw) & (~(ts_prev))\nrb0 = (is_range) & (ll5 < ref(llv(l, 20), 5)) & (c > b236) & (ref(c, 1) <= ref(b236, 1))\nrs0 = (is_range) & (hh5 > ref(hhv(h, 20), 5)) & (c < s236) & (ref(c, 1) >= ref(s236, 1))\nr_sell = (rs0) & (~(rb0))\n(t_sell) | (r_sell)",
+      "sell_exit": "ll5 = llv(l, 5)\nhh5 = hhv(h, 5)\nhh25 = hhv(h, 25)\nll25 = llv(l, 25)\nb236 = ll5 + (hh25 - ll5) * 0.236\ns236 = hh5 - (hh5 - ll25) * 0.236\ns382 = hh5 - (hh5 - ll25) * 0.382\ne20 = ema(c, 20)\ne60 = ema(c, 60)\ne100 = ema(c, 100)\ntr1 = max3(h - l, abs(h - ref(c, 1)), abs(l - ref(c, 1)))\natr14 = ema(tr1, 14)\nmid = (h + l) / 2\nup_atr = llv(mid + 4.5 * atr14, 14)\ndn_atr = hhv(mid - 4.5 * atr14, 14)\nis_trend = abs(e20 - e60) > 0.5 * atr14\nis_range = abs(e20 - e60) <= 0.5 * atr14\nts_raw = (is_trend) & (c < ref(dn_atr, 1)) & (c < e100)\nts_prev = (abs(ref(e20, 1) - ref(e60, 1)) > 0.5 * ref(atr14, 1)) & (ref(c, 1) < ref(dn_atr, 2)) & (ref(c, 1) < ref(e100, 1))\nt_sell = (ts_raw) & (~(ts_prev))\nrb0 = (is_range) & (ll5 < ref(llv(l, 20), 5)) & (c > b236) & (ref(c, 1) <= ref(b236, 1))\nrs0 = (is_range) & (hh5 > ref(hhv(h, 20), 5)) & (c < s236) & (ref(c, 1) >= ref(s236, 1))\nr_sell = (rs0) & (~(rb0))\nbt0 = barsince(t_sell)\nbr0 = barsince(r_sell)\ntsd = iff(t_sell, 0, iff(bt0 > 0, bt0, 99999))\nrsd = iff(r_sell, 0, iff(br0 > 0, br0, 99999))\nfrom_t = (tsd <= rsd) & (tsd < 99999)\n((from_t) & (c > ref(up_atr, 1))) | ((~(from_t)) & ((c > ref(hh5, 1)) | (c < s382)))"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/期貨冠軍做法.xml",
+      "name": "期貨冠軍做法",
+      "stoploss": [
+        "最大損失=100.00pt"
+      ],
+      "note": "Champion (based on original): new high/low + enter on 23.6% fib break, exit at swing extreme or 38.2%, fixed and/or to &/|, removed MACD/volume filters, max loss 100pt",
+      "buy": "(llv(l,5) < ref(llv(l,20),5)) & (c > llv(l,5)+(hhv(h,25)-llv(l,5))*0.236) & (ref(c,1) <= ref(llv(l,5),1)+(ref(hhv(h,25),1)-ref(llv(l,5),1))*0.236)",
+      "buy_exit": "(c < ref(llv(l,5),1)) | (c > llv(l,5)+(hhv(h,25)-llv(l,5))*0.382)",
+      "sell": "(hhv(h,5) > ref(hhv(h,20),5)) & (c < hhv(h,5)-(hhv(h,5)-llv(l,25))*0.236) & (ref(c,1) >= ref(hhv(h,5),1)-(ref(hhv(h,5),1)-ref(llv(l,25),1))*0.236)",
+      "sell_exit": "(c > ref(hhv(h,5),1)) | (c < hhv(h,5)-(hhv(h,5)-llv(l,25))*0.382)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/禿破.xml",
+      "name": "禿破",
+      "stoploss": [],
+      "note": "",
+      "buy": "(c > hhv(h,15)[1]) & (v > ma(v,15)*1.5) & (c > o) & ((c - l) / (h - l) > 0.7)",
+      "buy_exit": "c < ma(c,10)",
+      "sell": "(c < llv(l,15)[1]) & (v > ma(v,15)*1.5) & (c < o) & ((h - c) / (h - l) > 0.7)",
+      "sell_exit": "c > ma(c,10)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/禿破2.xml",
+      "name": "禿破2",
+      "stoploss": [],
+      "note": "",
+      "buy": "(c > hhv(h,30)[1]) & (v > ma(v,20)*2) & (c > o) & ((c - l) / (h - l) > 0.8) & (c > ma(c,20))",
+      "buy_exit": "c < ma(c,10)",
+      "sell": "(c < llv(l,30)[1]) & (v > ma(v,20)*2) & (c < o) & ((h - c) / (h - l) > 0.8) & (c < ma(c,20))",
+      "sell_exit": "c > ma(c,10)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/禿破2_DMII雲帶.xml",
+      "name": "禿破2_DMII雲帶",
+      "stoploss": [],
+      "note": "禿破2 + DMII 雲帶過濾（建議套用 5 分 K）",
+      "buy": "tr1 = ema(truerange(), 11)\nhd = h - h[1]\nld = l[1] - l\ndmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)\ndmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)\npdi = dmp * 100 / tr1\nmdi = dmm * 100 / tr1\n(c > hhv(h, 30)[1]) & (v > ma(v, 20) * 2) & (c > o) & ((c - l) / (h - l) > 0.8) & (c > ma(c, 20)) & (pdi >= mdi)",
+      "buy_exit": "c < ma(c, 10)",
+      "sell": "tr1 = ema(truerange(), 11)\nhd = h - h[1]\nld = l[1] - l\ndmp = ema(iff((hd > 0) & (hd > ld), hd, 0), 11)\ndmm = ema(iff((ld > 0) & (ld > hd), ld, 0), 11)\npdi = dmp * 100 / tr1\nmdi = dmm * 100 / tr1\n(c < llv(l, 30)[1]) & (v > ma(v, 20) * 2) & (c < o) & ((h - c) / (h - l) > 0.8) & (c < ma(c, 20)) & (pdi < mdi)",
+      "sell_exit": "c > ma(c, 10)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/禿破2_改.xml",
+      "name": "禿破2_改",
+      "stoploss": [],
+      "note": "",
+      "buy": "",
+      "buy_exit": "",
+      "sell": "",
+      "sell_exit": ""
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/禿破2_改2.xml",
+      "name": "禿破2_改2",
+      "stoploss": [],
+      "note": "",
+      "buy": "(c > hhv(h,60)[1]) & (v > ma(v,20)*3) & (c > o) & ((c - l) / (h - l) > 0.8) & (c > ma(c,20))",
+      "buy_exit": "c < ma(c,10)",
+      "sell": "(c < llv(l,60)[1]) & (v > ma(v,20)*3) & (c < o) & ((h - c) / (h - l) > 0.8) & (c < ma(c,20))",
+      "sell_exit": "c > ma(c,10)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/超級趨勢.xml",
+      "name": "超級趨勢",
+      "stoploss": [],
+      "note": "SuperTrend approx ATR10 x3, 20 bars, 1min, day session",
+      "buy": "c > ref(llv((h+l)/2+3*atr(10),20),1)",
+      "buy_exit": "c < ref(hhv((h+l)/2-3*atr(10),20),1)",
+      "sell": "c < ref(hhv((h+l)/2-3*atr(10),20),1)",
+      "sell_exit": "c > ref(llv((h+l)/2+3*atr(10),20),1)"
+    },
+    {
+      "category": "strategy",
+      "file": "eleader/strategy/順勢.xml",
+      "name": "順勢",
+      "stoploss": [],
+      "note": "",
+      "buy": "(c > llv(l,14)[1] + 5*(ma(h,14)[1] - ma(l,14)[1])) & (c > ma(c,100))",
+      "buy_exit": "c < hhv(h,14)[1] - 5*(ma(h,14)[1] - ma(l,14)[1])",
+      "sell": "(c < hhv(h,14)[1] - 5*(ma(h,14)[1] - ma(l,14)[1])) & (c < ma(c,100))",
+      "sell_exit": "c > llv(l,14)[1] + 5*(ma(h,14)[1] - ma(l,14)[1])"
+    },
+    {
+      "category": "search",
+      "file": "eleader/search/量能突破選股.xml",
+      "name": "量能突破選股",
+      "stoploss": [],
+      "note": "",
+      "buy": "_ret_val_ = ref(hhv(h,30),1) <= ref(llv(l,30),1) * 1.2 and c > ref(hhv(h,30),1) and v >= ref(ma(v,20),1) * 1.5 and c <= ref(hhv(h,30),1) * 1.05",
+      "buy_exit": "",
+      "sell": "",
+      "sell_exit": ""
+    }
+  ],
+  "futu": [
+    {
+      "abbr": "N3",
+      "name": "nn3",
+      "file": "futu/N3.txt",
+      "formula": "{N字型 多空 3分 嚴格版}\nHH10:=REF(HHV(H,10),1);\nLL5:=REF(LLV(L,5),1);\nLL40:=REF(LLV(L,40),1);\nLL10:=REF(LLV(L,10),1);\nHH5:=REF(HHV(H,5),1);\nHH40:=REF(HHV(H,40),1);\nM20:MA(C,20),COLORRED;\nM60:MA(C,60),COLORBLUE;\nVOK:=V>MA(V,20)*1.5;\nB0:=HH10>REF(HHV(H,30),11) AND LL5>LL40 AND LL5<HH10-(HH10-LL40)*0.382 AND C<HH10 AND C>REF(H,1) AND C>O AND C>M60 AND M60>REF(M60,5) AND C>M20 AND M20>M60 AND VOK;\nS0:=LL10<REF(LLV(L,30),11) AND HH5<HH40 AND HH5>LL10+(HH40-LL10)*0.382 AND C>LL10 AND C<REF(L,1) AND C<O AND C<M60 AND M60<REF(M60,5) AND C<M20 AND M20<M60 AND VOK;\nBUYX:=B0 AND COUNT(B0,20)=1;\nSELLX:=S0 AND COUNT(S0,20)=1;\nBUYEXIT:=(C<LL5 OR C>HH10+(HH10-LL5)) AND BARSLAST(BUYX)<20 AND BARSLAST(BUYX)>0;\nSELLEXIT:=(C>HH5 OR C<LL10-(HH5-LL10)) AND BARSLAST(SELLX)<20 AND BARSLAST(SELLX)>0;\nDRAWTEXT(BUYX,L*0.999,'多'),COLORRED;\nDRAWTEXT(SELLX,H*1.001,'空'),COLORGREEN;\nDRAWTEXT(BUYEXIT AND NOT(REF(BUYEXIT,1)),H*1.001,'平多'),COLORMAGENTA;\nDRAWTEXT(SELLEXIT AND NOT(REF(SELLEXIT,1)),L*0.999,'平空'),COLORCYAN;"
+    },
+    {
+      "abbr": "N5",
+      "name": "N55",
+      "file": "futu/N5.txt",
+      "formula": "{N字型 多空 5分 調整版}\nHH10:=REF(HHV(H,10),1);\nLL5:=REF(LLV(L,5),1);\nLL40:=REF(LLV(L,40),1);\nLL10:=REF(LLV(L,10),1);\nHH5:=REF(HHV(H,5),1);\nHH40:=REF(HHV(H,40),1);\nM20:MA(C,20),COLORRED;\nM60:MA(C,60),COLORBLUE;\nB0:=HH10>REF(HHV(H,30),11) AND LL5>LL40 AND LL5<HH10-(HH10-LL40)*0.236 AND C<HH10 AND C>REF(H,1) AND C>O AND C>M60;\nS0:=LL10<REF(LLV(L,30),11) AND HH5<HH40 AND HH5>LL10+(HH40-LL10)*0.236 AND C>LL10 AND C<REF(L,1) AND C<O AND C<M60;\nBUYX:=B0 AND HHV(REF(B0,1),5)<1;\nSELLX:=S0 AND HHV(REF(S0,1),5)<1;\nBE:=C<LL5 OR C>HH10+(HH10-LL5);\nSE:=C>HH5 OR C<LL10-(HH5-LL10);\nBUYEXIT:=BE AND NOT(REF(BE,1)) AND HHV(REF(BUYX,1),20)>0;\nSELLEXIT:=SE AND NOT(REF(SE,1)) AND HHV(REF(SELLX,1),20)>0;\nDRAWTEXT(BUYX,L*0.999,'多'),COLORRED;\nDRAWTEXT(SELLX,H*1.001,'空'),COLORGREEN;\nDRAWTEXT(BUYEXIT,H*1.001,'平多'),COLORMAGENTA;\nDRAWTEXT(SELLEXIT,L*0.999,'平空'),COLORCYAN;"
+    },
+    {
+      "abbr": "EMA",
+      "name": "指數移動平均線",
+      "file": "futu/EMA.txt",
+      "formula": "EMA1:EMA(CLOSE,P1),COLORFF8D1E;\nEMA2:EMA(CLOSE,P2),COLOR0CAEE6;\nEMA3:EMA(CLOSE,P3),COLORE970DC;\nEMA4:EMA(CLOSE,P4),COLOR0080FF;\nEMA5:EMA(CLOSE,P5),COLOR22C57E;\nEMA6:EMA(CLOSE,P6),COLORFF6060;\nEMA7:EMA(CLOSE,P7),COLOR13FFFF;\nEMA8:EMA(CLOSE,P8),COLOR808080;\nEMA9:EMA(CLOSE,P9),COLOR954FFF;\nEMA10:EMA(CLOSE,P10),COLORFBCD2D;"
+    },
+    {
+      "abbr": "NINE",
+      "name": "神奇九轉",
+      "file": "futu/NINE.txt",
+      "formula": "A1:=C>REF(C,4);\nNT:=BARSLASTCOUNT(A1);\nTJ11:=NT=9;\nTJ13:=ISLASTBAR AND BETWEEN(NT,5,9);\nAY:=(BACKSET(TJ11>0,9) OR BACKSET(TJ13>0,NT))*NT;\nDRAWNUMBER((AY > 0 AND AY < 9), H, AY, 0, N), COLORFF00FF;\nDRAWNUMBER(NT = 9, H, 9, 0, N), COLORGREEN;\n\nB1:=C<REF(C,4);\nNT0:=BARSLASTCOUNT(B1);\nTJ21:=NT0=9 ;\nTJ23:=ISLASTBAR AND BETWEEN(NT0,5,9);\nAY1:=(BACKSET(TJ21>0,9) OR BACKSET(TJ23>0,NT0))*NT0;\nDRAWNUMBER((AY1 > 0 AND AY1 < 9), L, AY1, 0, -1*N), COLORGREEN;\nDRAWNUMBER(NT0 = 9, L, 9, 0, -1*N), COLORFF00FF;"
+    },
+    {
+      "abbr": "BOLL",
+      "name": "布林線",
+      "file": "futu/BOLL.txt",
+      "formula": "DIS:=STDP(CLOSE,SD);\nMID:MA(CLOSE,SD),COLORFFAEC9;\nUPPER:MID+WIDTH*DIS,COLORFFC90E;\nLOWER:MID-WIDTH*DIS,COLOR0CAEE6;"
+    },
+    {
+      "abbr": "BBI",
+      "name": "多空指數",
+      "file": "futu/BBI.txt",
+      "formula": "BBI:(MA(CLOSE,M1)+MA(CLOSE,M2)+MA(CLOSE,M3)+MA(CLOSE,M4))/4,COLORFF8D1E;"
+    },
+    {
+      "abbr": "KDJ",
+      "name": "隨機指標",
+      "file": "futu/KDJ.txt",
+      "formula": "RSV:=(CLOSE-LLV(LOW,P1))/(HHV(HIGH,P1)-LLV(LOW,P1))*100;\nK:SMA(RSV,P2,1),COLORFF8D1E;\nD:SMA(K,P3,1),COLOR0CAEE6;\nJ:3*K-2*D,COLORE970DC;"
+    },
+    {
+      "abbr": "BRK",
+      "name": "BRK",
+      "file": "futu/BRK.txt",
+      "formula": "HH10:=REF(HHV(H,10),1);\nLL10:=REF(LLV(L,10),1);\nM10:MA(C,10),COLORMAGENTA;\nM20:MA(C,20),COLORRED;\nVOK:=V>MA(V,20)*1.2;\nB0:=C>HH10 AND VOK AND C>O AND C-L>(H-L)*0.5 AND C>M20;\nS0:=C<LL10 AND VOK AND C<O AND H-C>(H-L)*0.5 AND C<M20;\nBUYX:=B0 AND HHV(REF(B0,1),5)<1;\nSELLX:=S0 AND HHV(REF(S0,1),5)<1;\nBUYEXIT:=CROSS(M10,C) AND HHV(REF(BUYX,1),20)>0;\nSELLEXIT:=CROSS(C,M10) AND HHV(REF(SELLX,1),20)>0;\nDRAWTEXT(BUYX,L*0.999,'多'),COLORRED;\nDRAWTEXT(SELLX,H*1.001,'空'),COLORGREEN;\nDRAWTEXT(BUYEXIT,H*1.001,'平多'),COLORMAGENTA;\nDRAWTEXT(SELLEXIT,L*0.999,'平空'),COLORCYAN;"
+    },
+    {
+      "abbr": "EMAA",
+      "name": "均線",
+      "file": "futu/EMAA.txt",
+      "formula": "M20:MA(C,20),COLORWHITE;\nD20:MA(C,60),COLORYELLOW;\nD80:MA(C,240),COLORMAGENTA;\nUPK:=C>D20;\nSTICKLINE(UPK,H,L,0,0),COLORRED;\nSTICKLINE(UPK,O,C,0.71,0),COLORRED;\nSTICKLINE(NOT(UPK),H,L,0,0),COLORGREEN;\nSTICKLINE(NOT(UPK),O,C,0.71,0),COLORGREEN;\nVB:=V>MA(V,20)*1.1 AND C>O;\nVS:=V>MA(V,20)*1.1 AND C<O;\nB0:=C>D20 AND C>M20 AND HHV(REF(VB,1),3)>0 AND C>REF(H,1) AND C>O;\nS0:=C<D20 AND C<M20 AND HHV(REF(VS,1),3)>0 AND C<REF(L,1) AND C<O;\nBUYX:=B0 AND HHV(REF(B0,1),3)<1;\nSELLX:=S0 AND HHV(REF(S0,1),3)<1;\nBUYEXIT:=CROSS(M20,C) AND HHV(REF(BUYX,1),40)>0;\nSELLEXIT:=CROSS(C,M20) AND HHV(REF(SELLX,1),40)>0;\nDRAWTEXT(BUYX,L*0.999,'多'),COLORRED;\nDRAWTEXT(SELLX,H*1.001,'空'),COLORGREEN;\nDRAWTEXT(BUYEXIT,H*1.001,'平多'),COLORMAGENTA;\nDRAWTEXT(SELLEXIT,L*0.999,'平空'),COLORCYAN;"
+    },
+    {
+      "abbr": "DMII",
+      "name": "DMII",
+      "file": "futu/DMII.txt",
+      "formula": "N:=11; MM:=11;\nTR1:=EMA(MAX(MAX(H-L,ABS(H-REF(C,1))),ABS(L-REF(C,1))),N);\nHD:=H-REF(H,1); LD:=REF(L,1)-L;\nDMP:=EMA(IF(HD>0 AND HD>LD,HD,0),N);\nDMM:=EMA(IF(LD>0 AND LD>HD,LD,0),N);\nPDI:=DMP*100/TR1; MDI:=DMM*100/TR1;\nADX:=EMA(ABS(MDI-PDI)/(MDI+PDI)*100,MM);\nADXR:=EMA(ADX,MM);\nSTICKLINE(PDI>=MDI,ADX,ADXR,2,0),COLORRED;\nSTICKLINE(PDI<MDI,ADX,ADXR,2,0),COLORGREEN;\nA1:ADX,COLORMAGENTA,LINETHICK5;\nA2:ADXR,COLORCYAN,LINETHICK5;"
+    },
+    {
+      "abbr": "ARO-OSC",
+      "name": "ARO-OSC",
+      "file": "futu/ARO-OSC.txt",
+      "formula": "N:=11;\nAO:=(LLVBARS(LOW,N+1)-HHVBARS(HIGH,N+1))*100/N;\nAROOSC:AO,NODRAW;\nSTICKLINE(AO>0,0,AO,4,0),COLORRED;\nSTICKLINE(AO<0,0,AO,4,0),COLORBLUE;\nZERO:0,COLORGRAY;\nTOP:100,COLORGRAY;\nBOTTOM:-100,COLORGRAY;"
+    },
+    {
+      "abbr": "FVG",
+      "name": "fvg嚴格",
+      "file": "futu/FVG.txt",
+      "formula": "{FVG嚴格【完整含平倉＋防洗版】- 富途主圖 (100% 對齊 E-LEADER FVG嚴格.XML)}\n\n{1. 基礎波動與 36MA 趨勢濾網}\nRNG:=H-L;\nAVGR:=REF(MA(RNG,10),2);\nMIDR:=REF(RNG,1);\nMIDBODY:=ABS(REF(C,1)-REF(O,1));\nMA10:=MA(C,10);\nMA36:MA(C,36),COLORYELLOW,LINETHICK2;\n\n{2. 原始多空進場與出場訊號}\nMIDOK:=MIDR>0 AND AVGR>0 AND MIDBODY>=MIDR*0.5 AND MIDR>=AVGR;\nRAW_B:=L>REF(H,2) AND (L-REF(H,2))>=AVGR*0.1 AND REF(C,1)>REF(O,1) AND MIDOK AND C>MA36;\nRAW_S:=H<REF(L,2) AND (REF(L,2)-H)>=AVGR*0.1 AND REF(C,1)<REF(O,1) AND MIDOK AND C<MA36;\nRAW_BE:=C<MA10;\nRAW_SE:=C>MA10;\n\n{3. 防重複洗版狀態控制}\nBD:=IF(BARSLAST(RAW_B)>=0,BARSLAST(RAW_B),99999);\nSD:=IF(BARSLAST(RAW_S)>=0,BARSLAST(RAW_S),99999);\nBED:=IF(BARSLAST(RAW_BE)>=0,BARSLAST(RAW_BE),99999);\nSED:=IF(BARSLAST(RAW_SE)>=0,BARSLAST(RAW_SE),99999);\n\nBULLFVG:=RAW_B AND REF(BD,1)>=MIN(REF(SD,1),REF(BED,1));\nBEARFVG:=RAW_S AND REF(SD,1)>=MIN(REF(BD,1),REF(SED,1));\n\nBEV:=RAW_BE AND BD>0 AND BD<99999;\nSEV:=RAW_SE AND SD>0 AND SD<99999;\nTBED:=IF(BARSLAST(BEV)>=0,BARSLAST(BEV),99999);\nTSED:=IF(BARSLAST(SEV)>=0,BARSLAST(SEV),99999);\n\nBEXIT:=BEV AND REF(TBED,1)>=BD AND BD<SD;\nSEXIT:=SEV AND REF(TSED,1)>=SD AND SD<BD;\n\n{4. 主圖標記（紅多、綠空、紫平多、青平空）}\nDRAWTEXT(BULLFVG,L*0.999,'多FVG'),COLORRED;\nDRAWTEXT(BEARFVG,H*1.001,'空FVG'),COLORGREEN;\nDRAWTEXT(BEXIT,H*1.001,'平多'),COLORMAGENTA;\nDRAWTEXT(SEXIT,L*0.999,'平空'),COLORCYAN;"
+    },
+    {
+      "abbr": "DMI-1",
+      "name": "dmi多空",
+      "file": "futu/DMI-1.txt",
+      "formula": "N:=11; MM:=11;\nTR1:=EMA(MAX(MAX(HIGH-LOW,ABS(HIGH-REF(CLOSE,1))),ABS(LOW-REF(CLOSE,1))),N);\nHD:=HIGH-REF(HIGH,1);\nLD:=REF(LOW,1)-LOW;\nPDI:=EMA(IF(HD>LD AND HD>0,HD,0),N)*100/TR1;\nMDI:=EMA(IF(LD>HD AND LD>0,LD,0),N)*100/TR1;\nA1:=EMA(ABS(MDI-PDI)/(MDI+PDI+0.0001)*100,MM);\nA2:=EMA(A1,MM);\nBUYX:=CROSS(A1,A2) AND PDI>MDI;\nSELLX:=CROSS(A1,A2) AND PDI<MDI;\nEXITX:=CROSS(A2,A1);\nINL:=BARSLAST(BUYX)<BARSLAST(EXITX);\nINS:=BARSLAST(SELLX)<BARSLAST(EXITX);\nDRAWTEXT(BUYX,LOW*0.999,'多'),COLORRED;\nDRAWTEXT(SELLX,HIGH*1.001,'空'),COLORGREEN;\nDRAWTEXT(EXITX AND REF(INL,1),HIGH*1.001,'平多'),COLORMAGENTA;\nDRAWTEXT(EXITX AND REF(INS,1),LOW*0.999,'平空'),COLORCYAN;"
+    },
+    {
+      "abbr": "STOK",
+      "name": "盤中兆多維空間",
+      "file": "futu/STOK.txt",
+      "formula": "{仿盤中兆・多維空間（副圖指標，建議套用 5 分 K）}\n\n{1. 基礎量價與資金流計算}\nRV := IF(V > MA(V, 20) * 3, 3, V / (MA(V, 20) + 1));\nCLV := (2 * C - H - L) / (H - L + 0.01);\nCMF12 := SUM(CLV * V, 12) / (SUM(V, 12) + 1);\n\nLC := REF(C, 1);\nRSI5 := SMA(MAX(C - LC, 0), 5, 1) / (SMA(ABS(C - LC), 5, 1) + 0.0001) * 100;\nRSI10 := SMA(MAX(C - LC, 0), 10, 1) / (SMA(ABS(C - LC), 10, 1) + 0.0001) * 100;\n\nTP := (H + L + C) / 3;\nMFPOS := SUM(IF(TP > REF(TP, 1), TP * V, 0), 10);\nMFNEG := SUM(IF(TP < REF(TP, 1), TP * V, 0), 10);\nMFI10 := 100 - 100 / (1 + MFPOS / (MFNEG + 1));\n\n{2. 核心數值（紅綠柱、橘快線、紫慢線、藍階梯）}\nBARVAL := EMA((C - O) / (H - L + 0.01) * RV, 5) * 500 + CMF12 * 550;\nFASTVAL := EMA(CLV * RV, 2) * 280 + (RSI5 - 50) * 7;\nSLOWVAL := EMA(CLV * RV, 8) * 300 + (MFI10 - 50) * 5 + (RSI10 - 50) * 4;\n\nS1 := IF(C > EMA(C, 20), 100, -100);\nS2 := IF(CMF12 > 0.12, 100, IF(CMF12 < -0.12, -100, 0));\nS3 := IF(EMA(C, 5) > EMA(C, 15), IF(MFI10 > 55, 100, 0), IF(MFI10 < 45, -100, 0));\nSTEPVAL := S1 + S2 + S3;\n\n{3. 水平基準線（+200 / 0 / -200）}\n強勢線: 200, COLORGRAY, DOTLINE;\n零軸: 0, COLORGRAY;\n弱勢線: -200, COLORGRAY, DOTLINE;\n\n{4. 繪製紅綠寬柱狀圖（主多空力道）}\nSTICKLINE(BARVAL >= 0, 0, BARVAL, 2.5, 0), COLORRED;\nSTICKLINE(BARVAL < 0, 0, BARVAL, 2.5, 0), COLORGREEN;\n主多空力道: BARVAL, COLORSTICK;\n\n{5. 繪製昨日同時段對照虛線（台指日盤 5 分 K 用 60，台股個股可改 54）}\n昨日對照: REF(BARVAL, 60), COLORLIGRAY, DOTLINE;\n\n{6. 繪製紫線、深藍階梯線、橘黃快線}\n中期力道: SLOWVAL, COLORMAGENTA, LINETHICK2;\n多維階梯: STEPVAL, COLORBLUE, LINETHICK2;\n短線動能: FASTVAL, COLORYELLOW, LINETHICK2;\n\n{7. 共振多空文字提示}\nBUYSIG := STEPVAL >= 200 AND BARVAL > 100 AND FASTVAL > SLOWVAL AND (REF(STEPVAL, 1) < 200 OR REF(BARVAL, 1) <= 100);\nSELLSIG := STEPVAL <= -200 AND BARVAL < -100 AND FASTVAL < SLOWVAL AND (REF(STEPVAL, 1) > -200 OR REF(BARVAL, 1) >= -100);\nDRAWTEXT(BUYSIG, 260, '多'), COLORRED;\nDRAWTEXT(SELLSIG, -280, '空'), COLORGREEN;"
+    },
+    {
+      "abbr": "OPC",
+      "name": "期貨冠軍做法",
+      "file": "futu/OPC.txt",
+      "formula": "{期貨冠軍做法 - 富途主圖多空進出訊號 (對應 ELEADER 修改版)}\n\n{1. 計算波段高低點與費波納契價位}\nLL5:=LLV(L,5);\nHH5:=HHV(H,5);\nHH25:=HHV(H,25);\nLL25:=LLV(L,25);\n\nB236:=LL5+(HH25-LL5)*0.236;\nB382:=LL5+(HH25-LL5)*0.382;\nS236:=HH5-(HH5-LL25)*0.236;\nS382:=HH5-(HH5-LL25)*0.382;\n\n{2. 進場條件：創25根新低/高 + 突破/跌破 0.236}\nB0:=LL5<REF(LLV(L,20),5) AND C>B236 AND REF(C,1)<=REF(B236,1);\nS0:=HH5>REF(HHV(H,20),5) AND C<S236 AND REF(C,1)>=REF(S236,1);\nBUYX:=B0 AND NOT(S0);\nSELLX:=S0 AND NOT(B0);\n\n{3. 出場條件：破前5根低/高 或 達 0.382 目標}\nBE0:=C<REF(LL5,1) OR C>B382;\nSE0:=C>REF(HH5,1) OR C<S382;\n\n{4. 進出場配對（進場當根不平倉，且每次進場只標示第一次平倉，不重複洗版）}\nBD:=IF(BARSLAST(BUYX)>=0,BARSLAST(BUYX),99999);\nSD:=IF(BARSLAST(SELLX)>=0,BARSLAST(SELLX),99999);\n\nBEV:=BE0 AND BD>0 AND BD<99999;\nSEV:=SE0 AND SD>0 AND SD<99999;\n\nBED:=IF(BARSLAST(BEV)>=0,BARSLAST(BEV),99999);\nSED:=IF(BARSLAST(SEV)>=0,BARSLAST(SEV),99999);\n\nBUYEXIT:=BEV AND REF(BED,1)>=BD AND BD<SD;\nSELLEXIT:=SEV AND REF(SED,1)>=SD AND SD<BD;\n\n{5. 主圖進出訊號標記（沿用您既有的配色與位置）}\nDRAWTEXT(BUYX,L*0.999,'多'),COLORRED;\nDRAWTEXT(SELLX,H*1.001,'空'),COLORGREEN;\nDRAWTEXT(BUYEXIT,H*1.001,'平多'),COLORMAGENTA;\nDRAWTEXT(SELLEXIT,L*0.999,'平空'),COLORCYAN;"
+    },
+    {
+      "abbr": "OPC2",
+      "name": "期貨冠2",
+      "file": "futu/OPC2.txt",
+      "formula": "{期貨冠2【純順勢版】- 富途主圖 (100% 對齊 E-LEADER 期貨冠2.XML)}\n\n{1. 均線與 ATR 追蹤通道（對齊 E-LEADER：ATR 採 MA 平均）}\nE20:=EMA(C,20);\nE60:=EMA(C,60);\nE100:EMA(C,100),COLORYELLOW,LINETHICK2;\n\nTR1:=MAX(MAX(H-L,ABS(H-REF(C,1))),ABS(L-REF(C,1)));\nATR14:=MA(TR1,14);\nMID:=(H+L)/2;\nUP_ATR:LLV(MID+4.5*ATR14,14),COLORGRAY;\nDN_ATR:HHV(MID-4.5*ATR14,14),COLORGRAY;\n\n{2. 順勢盤判定與原始訊號}\nIS_TREND:=ABS(E20-E60)>0.5*ATR14;\nRAW_B:=IS_TREND AND C>REF(UP_ATR,1) AND C>E100;\nRAW_S:=IS_TREND AND C<REF(DN_ATR,1) AND C<E100;\nRAW_BE:=C<REF(DN_ATR,1);\nRAW_SE:=C>REF(UP_ATR,1);\n\n{3. 防重複洗版狀態控制}\nBD:=IF(BARSLAST(RAW_B)>=0,BARSLAST(RAW_B),99999);\nSD:=IF(BARSLAST(RAW_S)>=0,BARSLAST(RAW_S),99999);\nBED:=IF(BARSLAST(RAW_BE)>=0,BARSLAST(RAW_BE),99999);\nSED:=IF(BARSLAST(RAW_SE)>=0,BARSLAST(RAW_SE),99999);\n\nT_BUY:=RAW_B AND REF(BD,1)>=MIN(REF(SD,1),REF(BED,1));\nT_SELL:=RAW_S AND REF(SD,1)>=MIN(REF(BD,1),REF(SED,1));\n\nTBEV:=RAW_BE AND BD>0 AND BD<99999;\nTSEV:=RAW_SE AND SD>0 AND SD<99999;\nTBED:=IF(BARSLAST(TBEV)>=0,BARSLAST(TBEV),99999);\nTSED:=IF(BARSLAST(TSEV)>=0,BARSLAST(TSEV),99999);\n\nT_BUYEXIT:=TBEV AND REF(TBED,1)>=BD AND BD<SD;\nT_SELLEXIT:=TSEV AND REF(TSED,1)>=SD AND SD<BD;\n\n{4. 主圖標記（紅多、綠空、紫平多、青平空）}\nDRAWTEXT(T_BUY,L*0.9985,'順多'),COLORRED;\nDRAWTEXT(T_SELL,H*1.0015,'順空'),COLORGREEN;\nDRAWTEXT(T_BUYEXIT,H*1.0015,'平順多'),COLORMAGENTA;\nDRAWTEXT(T_SELLEXIT,L*0.9985,'平順空'),COLORCYAN;"
+    },
+    {
+      "abbr": "FASTKD",
+      "name": "快速KD",
+      "file": "futu/FASTKD.txt",
+      "formula": "FASTK : (C - LLV(L, 5)) / (HHV(H, 5) - LLV(L, 5)) * 100, COLORWHITE;\nFASTD : MA(FASTK, 3), COLORRED;\n100, COLORGRAY;\n80, COLORGRAY, DOTLINE;\n20, COLORGRAY, DOTLINE;\n0, COLORGRAY;"
+    },
+    {
+      "abbr": "MAO",
+      "name": "mao多空",
+      "file": "futu/MAO.txt",
+      "formula": "N1:=5;\nN2:=20;\nMAO_V:=MA(C,N1)-MA(C,N2);\nBBI:=(MA(C,3)+MA(C,6)+MA(C,12)+MA(C,24))/4;\nZ0:=0;\nDRAWBAND(MAO_V,RGB(155,35,45),Z0,RGB(18,115,60));\nZERO:0,COLORGRAY;\nMAO:MAO_V,COLORRED,LINETHICK2;\nIF(MAO_V<0,MAO_V,DRAWNULL),COLORGREEN,LINETHICK2;\nM3BS:MA(C,3)-BBI,COLORYELLOW,LINETHICK3;"
+    },
+    {
+      "abbr": "DMII OSC",
+      "name": "DMII改",
+      "file": "futu/DMII_OSC.txt",
+      "formula": "N:=11;\nMM:=11;\nTH:=22;\n\nTR1:=EMA(MAX(MAX(H-L,ABS(H-REF(C,1))),ABS(L-REF(C,1))),N);\nHD:=H-REF(H,1);\nLD:=REF(L,1)-L;\nDMP:=EMA(IF(HD>0 AND HD>LD,HD,0),N);\nDMM:=EMA(IF(LD>0 AND LD>HD,LD,0),N);\nPDI:=DMP*100/TR1;\nMDI:=DMM*100/TR1;\nADX:=EMA(ABS(MDI-PDI)/(MDI+PDI)*100,MM);\nADXR:=EMA(ADX,MM);\n\nDIFF:PDI-MDI,NODRAW;\nADX值:ADX,NODRAW;\nADXR值:ADXR,NODRAW;\n零軸:0,COLORGRAY;\n\nSTICKLINE(DIFF>=0 AND ADX>=TH,0,DIFF,2,0),COLORRED;\nSTICKLINE(DIFF<0 AND ADX>=TH,0,DIFF,2,0),COLORGREEN;\nSTICKLINE(ADX<TH,0,DIFF,2,0),COLORGRAY;"
+    },
+    {
+      "abbr": "DMI",
+      "name": "趨向指標",
+      "file": "futu/DMI.txt",
+      "formula": "TR1 := SUM(MAX(MAX(HIGH-LOW,ABS(HIGH-REF(CLOSE,1))),ABS(LOW-REF(CLOSE,1))),N);\nHD := HIGH-REF(HIGH,1);\nLD := REF(LOW,1)-LOW;\nDMP:= SUM(IF(HD>0 AND HD>LD,HD,0),N);\nDMM:= SUM(IF(LD>0 AND LD>HD,LD,0),N);\nPDI: DMP*100/TR1,COLORFF7F27;\nMDI: DMM*100/TR1,COLORFFAEC9;\nADX: MA(ABS(MDI-PDI)/(MDI+PDI)*100,M),COLORFFC90E;\nADXR:(ADX+REF(ADX,M))/2,COLOR0CAEE6;"
+    },
+    {
+      "abbr": "DMIIOSC",
+      "name": "DMII",
+      "file": "futu/DMIIOSC.txt",
+      "formula": "N:=11;\nMM:=11;\nTH:=22;\n\nTR1:=EMA(MAX(MAX(H-L,ABS(H-REF(C,1))),ABS(L-REF(C,1))),N);\nHD:=H-REF(H,1);\nLD:=REF(L,1)-L;\nDMP:=EMA(IF(HD>0 AND HD>LD,HD,0),N);\nDMM:=EMA(IF(LD>0 AND LD>HD,LD,0),N);\nPDI:=DMP*100/TR1;\nMDI:=DMM*100/TR1;\nADX:=EMA(ABS(MDI-PDI)/(MDI+PDI)*100,MM);\nADXR:=EMA(ADX,MM);\n\nOSC_V:=EMA(PDI-MDI,3);\nSIG_V:=EMA(OSC_V,9);\n\n零軸:0,COLORGRAY;\nSTICKLINE(OSC_V>=0 AND ADX>=TH AND ADX>=ADXR,0,OSC_V,1,0),COLORRED;\nSTICKLINE(OSC_V<0 AND ADX>=TH AND ADX>=ADXR,0,OSC_V,1,0),COLORGREEN;\nSTICKLINE(OSC_V>=0 AND ADX>=TH AND ADX<ADXR,0,OSC_V,1,1),COLORRED;\nSTICKLINE(OSC_V<0 AND ADX>=TH AND ADX<ADXR,0,OSC_V,1,1),COLORGREEN;\nSTICKLINE(ADX<TH,0,OSC_V,1,0),COLORGRAY;\n\nOSC:OSC_V,COLORGREEN,LINETHICK4;\nIF(OSC_V>=REF(OSC_V,1),OSC_V,DRAWNULL),COLORRED,LINETHICK4;\nSIG:SIG_V,COLORBLUE,LINETHICK3;\nADX值:ADX,NODRAW;"
+    }
+  ]
+}
